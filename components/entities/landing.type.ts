@@ -44,7 +44,7 @@ export const START_STEPS: readonly StartStep[] = [
   {
     code: "components/pages/LandingPage/LandingPage.tsx",
     prefix: "Get started by editing",
-    suffix: ".",
+    suffix: "",
   },
   {
     code: "bun run test",

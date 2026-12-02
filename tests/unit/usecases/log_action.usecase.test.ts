@@ -109,6 +109,9 @@ describe("logAction()", () => {
       }),
     ).resolves.toBeUndefined();
 
-    expect(console.error).toHaveBeenCalledWith(expect.any(Error));
+    expect(console.error).toHaveBeenCalledWith(
+      expect.stringContaining("[Action Audit]"),
+      expect.any(Error),
+    );
   });
 });

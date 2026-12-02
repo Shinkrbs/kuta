@@ -15,7 +15,6 @@ export function StarterIntro() {
         <code className="border border-[rgba(11,11,12,0.12)] bg-[#f4f4f5] px-2 py-0.5 font-mono text-[0.78em] font-medium">
           app/page.tsx
         </code>
-        .
       </h1>
 
       <StartStepsList steps={START_STEPS} />

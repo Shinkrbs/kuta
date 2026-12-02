@@ -33,10 +33,14 @@ export const signUpSchema = z.object({
 export const callbackURLSchema = z
   .string()
   .trim()
-  .refine(
-    (val) =>
-      val.startsWith("/") && !val.startsWith("//") && !val.startsWith("/\\"),
-  )
+  .refine((val) => {
+    if (!val.startsWith("/") || /[\x00-\x1f\x7f]/.test(val)) return false;
+    try {
+      return new URL(val, "http://localhost").origin === "http://localhost";
+    } catch {
+      return false;
+    }
+  })
   .catch("/");
 
 export type SignInInput = z.infer<typeof signInSchema>;

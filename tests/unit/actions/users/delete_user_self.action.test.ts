@@ -5,6 +5,7 @@ import type { ActionSession } from "@/lib/entities/auth.type";
 const mocks = vi.hoisted(() => ({
   authenticateAction: vi.fn(),
   authorizeAction: vi.fn(),
+  signOut: vi.fn(),
   deleteUser: vi.fn(),
   logAction: vi.fn(),
 }));
@@ -12,6 +13,7 @@ const mocks = vi.hoisted(() => ({
 vi.mock("@/lib/domain/services/auth.service", () => ({
   authenticateAction: mocks.authenticateAction,
   authorizeAction: mocks.authorizeAction,
+  signOut: mocks.signOut,
 }));
 vi.mock("@/lib/domain/services/user.service", () => ({
   deleteUser: mocks.deleteUser,
@@ -75,6 +77,7 @@ describe("deleteUserSelfAction()", () => {
     const result = await deleteUserSelfAction();
 
     expect(mocks.deleteUser).toHaveBeenCalledWith("usr_1");
+    expect(mocks.signOut).toHaveBeenCalledTimes(1);
     expect(result).toEqual({ ok: true, data: deletedRow });
     expect(mocks.logAction).toHaveBeenCalledWith({
       userId: "usr_1",
@@ -92,6 +95,7 @@ describe("deleteUserSelfAction()", () => {
     const result = await deleteUserSelfAction();
 
     expect(result).toEqual({ ok: false, error: "An unexpected error occurred." });
+    expect(mocks.signOut).not.toHaveBeenCalled();
     expect(mocks.logAction).toHaveBeenCalledWith({
       userId: "usr_1",
       role: USER_ROLE.USER,

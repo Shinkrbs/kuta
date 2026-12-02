@@ -56,13 +56,11 @@ export const USER_PERMISSION = {
   USER_DELETE_SELF: "user_delete_self",
   USER_EDIT_ALL: "user_edit_all",
   USER_EDIT_SELF: "user_edit_self",
-  USER_ADD: "user_add",
 } as const;
 
 export const USER_ACTION = {
   LIST_ALL: "users:list_all",
   READ_SELF: "users:read_self",
-  READ_ALL: "users:read_all",
   UPDATE_SELF: "users:update_self",
   UPDATE_ALL: "users:update_all",
   DELETE_ALL: "users:delete_all",
@@ -77,7 +75,6 @@ export const ROLE_PERMISSIONS: Record<UserRole, readonly UserPermission[]> = {
     USER_PERMISSION.USER_DELETE_SELF,
     USER_PERMISSION.USER_EDIT_ALL,
     USER_PERMISSION.USER_EDIT_SELF,
-    USER_PERMISSION.USER_ADD,
   ],
   [USER_ROLE.USER]: [
     USER_PERMISSION.USER_READ_SELF,

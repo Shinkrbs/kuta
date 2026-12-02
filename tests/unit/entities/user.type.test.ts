@@ -9,13 +9,13 @@ import {
 } from "@/lib/entities/user.type";
 
 describe("hasPermission (RBAC matrix)", () => {
-  it("grants admin all 7 USER_PERMISSION values", () => {
+  it("grants admin all 6 USER_PERMISSION values", () => {
     for (const permission of Object.values(USER_PERMISSION)) {
       expect(hasPermission(USER_ROLE.ADMIN, permission)).toBe(true);
     }
   });
 
-  it("grants regular user only _SELF permissions and denies _ALL and USER_ADD", () => {
+  it("grants regular user only _SELF permissions and denies _ALL", () => {
     expect(hasPermission(USER_ROLE.USER, USER_PERMISSION.USER_READ_SELF)).toBe(true);
     expect(hasPermission(USER_ROLE.USER, USER_PERMISSION.USER_EDIT_SELF)).toBe(true);
     expect(hasPermission(USER_ROLE.USER, USER_PERMISSION.USER_DELETE_SELF)).toBe(true);
@@ -23,7 +23,6 @@ describe("hasPermission (RBAC matrix)", () => {
     expect(hasPermission(USER_ROLE.USER, USER_PERMISSION.USER_READ_ALL)).toBe(false);
     expect(hasPermission(USER_ROLE.USER, USER_PERMISSION.USER_EDIT_ALL)).toBe(false);
     expect(hasPermission(USER_ROLE.USER, USER_PERMISSION.USER_DELETE_ALL)).toBe(false);
-    expect(hasPermission(USER_ROLE.USER, USER_PERMISSION.USER_ADD)).toBe(false);
   });
 
   it("denies unknown, empty, or prototype-pollution role names", () => {

@@ -23,4 +23,19 @@ describe("signOutAction()", () => {
     await expect(signOutAction()).rejects.toThrow("NEXT_REDIRECT:/auth/sign-in");
     expect(mocks.signOut).toHaveBeenCalledTimes(1);
   });
+
+  it("returns the error and does not redirect when signOut() fails", async () => {
+    mocks.signOut.mockResolvedValue({
+      ok: false,
+      error: "Unable to sign out right now. Please try again.",
+    });
+
+    const result = await signOutAction();
+
+    expect(result).toEqual({
+      ok: false,
+      error: "Unable to sign out right now. Please try again.",
+    });
+    expect(mocks.redirect).not.toHaveBeenCalled();
+  });
 });

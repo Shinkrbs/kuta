@@ -1,8 +1,9 @@
 "use client";
 
-import { useId, useTransition } from "react";
+import { useId, useState, useTransition } from "react";
 import { Button } from "@/components/atoms/Button/Button";
 import type { ConfirmDialogProps } from "@/components/entities/ui.type";
+import { FormAlert } from "@/components/molecules/FormAlert/FormAlert";
 
 export function ConfirmDialog({
   open,
@@ -16,13 +17,19 @@ export function ConfirmDialog({
   const titleId = useId();
   const descId = useId();
   const [isPending, startTransition] = useTransition();
+  const [error, setError] = useState<string | null>(null);
 
   if (!open) return null;
+
+  const handleCancel = () => {
+    setError(null);
+    onCancel();
+  };
 
   return (
     <div
       className="fixed inset-0 z-50 flex items-center justify-center bg-[#0b0b0c]/40 px-4 backdrop-blur-[1px]"
-      onClick={isPending ? undefined : onCancel}
+      onClick={isPending ? undefined : handleCancel}
     >
       <div
         role="dialog"
@@ -46,12 +53,18 @@ export function ConfirmDialog({
           {description}
         </p>
 
+        {error && (
+          <div className="mt-4">
+            <FormAlert message={error} />
+          </div>
+        )}
+
         <div className="mt-6 flex items-center justify-end gap-2.5">
           <Button
             type="button"
             variant="ghost"
             disabled={isPending}
-            onClick={onCancel}
+            onClick={handleCancel}
           >
             {cancelLabel}
           </Button>
@@ -59,7 +72,15 @@ export function ConfirmDialog({
             type="button"
             variant="primary"
             disabled={isPending}
-            onClick={() => startTransition(() => confirmAction())}
+            onClick={() =>
+              startTransition(async () => {
+                setError(null);
+                const result = await confirmAction();
+                if (result && !result.ok) {
+                  setError(result.error ?? "Action failed. Please try again.");
+                }
+              })
+            }
           >
             {isPending ? `${confirmLabel}...` : confirmLabel}
           </Button>

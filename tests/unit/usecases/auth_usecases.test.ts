@@ -5,8 +5,12 @@ const mocks = vi.hoisted(() => ({
   signInEmail: vi.fn(),
   signUpEmail: vi.fn(),
   signOut: vi.fn(),
+  updateTag: vi.fn(),
 }));
 
+vi.mock("next/cache", () => ({
+  updateTag: mocks.updateTag,
+}));
 vi.mock("next/headers", () => ({
   headers: vi.fn(async () => new Headers()),
 }));
@@ -70,5 +74,18 @@ describe("auth use cases error sanitization", () => {
       ok: false,
       error: "Invalid email or password",
     });
+  });
+
+  it("invalidates the 'users' cache tag after sign-up succeeds", async () => {
+    mocks.signUpEmail.mockResolvedValue({ user: { id: "usr_new" } });
+
+    const result = await signUpUseCase({
+      name: "Ada",
+      email: "ada@example.com",
+      password: "password123",
+    });
+
+    expect(result).toEqual({ ok: true, data: undefined });
+    expect(mocks.updateTag).toHaveBeenCalledWith("users");
   });
 });

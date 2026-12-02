@@ -5,13 +5,12 @@ import type { ActionLogEntry } from "@/lib/entities/auth.type";
 export async function logAction(entry: ActionLogEntry): Promise<void> {
   const timestamp = new Date().toISOString();
   const status = entry.success ? "ALLOW" : "DENY";
+  const auditLine = `[Action Audit] ${timestamp} | ${status} | action=${entry.action} | user=${entry.userId} | role=${entry.role ?? "none"}${
+    entry.targetUserId ? ` | target=${entry.targetUserId}` : ""
+  }${entry.error ? ` | error=${entry.error}` : ""}`;
 
   if (process.env.NODE_ENV !== "production" || !axiom) {
-    console.info(
-      `[Action Audit] ${timestamp} | ${status} | action=${entry.action} | user=${entry.userId} | role=${entry.role ?? "none"}${
-        entry.targetUserId ? ` | target=${entry.targetUserId}` : ""
-      }${entry.error ? ` | error=${entry.error}` : ""}`,
-    );
+    console.info(auditLine);
   }
 
   const client = axiom;
@@ -29,7 +28,7 @@ export async function logAction(entry: ActionLogEntry): Promise<void> {
       ]);
       await client.flush();
     } catch (error) {
-      console.error(error);
+      console.error(auditLine, error);
     }
   };
 

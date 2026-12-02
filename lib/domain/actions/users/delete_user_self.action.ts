@@ -3,6 +3,7 @@
 import {
   authorizeAction,
   authenticateAction,
+  signOut,
 } from "@/lib/domain/services/auth.service";
 import {
   USER_ACTION,
@@ -31,6 +32,7 @@ export async function deleteUserSelfAction(): Promise<UserResult<UserSelect>> {
     if (!permCheck.ok) return permCheck;
 
     const deleted = await deleteUser(session.user.id);
+    await signOut();
     await logAction({
       userId: session.user.id,
       action,

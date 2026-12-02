@@ -17,10 +17,6 @@ import { signOutUseCase } from "@/lib/domain/usecases/auth/sign_out.usecase";
 import { getUserRoleUseCase } from "@/lib/domain/usecases/users/get_user_role.usecase";
 import { logAction } from "@/lib/domain/usecases/auth/log_action.usecase";
 
-export async function getSession(): Promise<AuthSession | null> {
-  return getSessionUseCase();
-}
-
 export async function getSessionFromHeaders(
   requestHeaders: Headers,
 ): Promise<AuthSession | null> {

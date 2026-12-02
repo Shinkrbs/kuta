@@ -7,8 +7,8 @@ const AUTH_PATHS = ["/auth/sign-in", "/auth/sign-up"];
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
-  // Always allow Better Auth API routes through
-  if (pathname.startsWith("/api/auth")) {
+  // Always allow Better Auth API routes and public pages without a DB lookup
+  if (pathname.startsWith("/api/auth") || PUBLIC_PATHS.includes(pathname)) {
     return NextResponse.next();
   }
 
@@ -17,9 +17,8 @@ export async function proxy(request: NextRequest) {
     session && Date.now() < new Date(session.session.expiresAt).getTime(),
   );
   const isAuthPath = AUTH_PATHS.includes(pathname);
-  const isPublicPath = PUBLIC_PATHS.includes(pathname);
 
-  if (!hasActiveSession && !isPublicPath && !isAuthPath) {
+  if (!hasActiveSession && !isAuthPath) {
     const signInUrl = new URL("/auth/sign-in", request.url);
     signInUrl.searchParams.set("callbackURL", pathname + request.nextUrl.search);
     return NextResponse.redirect(signInUrl);

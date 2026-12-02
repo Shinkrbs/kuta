@@ -15,9 +15,12 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Kuta — Security-First Next.js Starter",
+  title: "Kuta ",
   description:
     "Local starter page for Kuta: Next.js 16, Drizzle ORM, PostgreSQL, Better Auth, Axiom audit logging, and Vitest TDD.",
+  icons: {
+    icon: "/logo.svg",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

@@ -32,5 +32,5 @@ export type ConfirmDialogProps = {
   confirmLabel: string;
   cancelLabel?: string;
   onCancel: () => void;
-  confirmAction: () => Promise<void>;
+  confirmAction: () => Promise<void | { ok: boolean; error?: string }>;
 };

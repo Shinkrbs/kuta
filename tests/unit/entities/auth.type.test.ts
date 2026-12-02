@@ -16,6 +16,9 @@ describe("callbackURLSchema (open-redirect protection)", () => {
     expect(callbackURLSchema.parse("https://evil.com")).toBe("/");
     expect(callbackURLSchema.parse("//evil.com")).toBe("/");
     expect(callbackURLSchema.parse("/\\evil.com")).toBe("/");
+    expect(callbackURLSchema.parse("/\t/evil.com")).toBe("/");
+    expect(callbackURLSchema.parse("/\n/evil.com")).toBe("/");
+    expect(callbackURLSchema.parse("/\r/evil.com")).toBe("/");
     expect(callbackURLSchema.parse("javascript:alert(1)")).toBe("/");
     expect(callbackURLSchema.parse(null)).toBe("/");
     expect(callbackURLSchema.parse(undefined)).toBe("/");

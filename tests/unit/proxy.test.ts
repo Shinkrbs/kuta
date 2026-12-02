@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import { NextRequest } from "next/server";
 import type { AuthSession } from "@/lib/entities/auth.type";
 
@@ -40,6 +40,11 @@ function makeRequest(path: string): NextRequest {
 }
 
 describe("proxy() — Layer 1 Route Guard", () => {
+  beforeEach(() => {
+    vi.useFakeTimers();
+    vi.setSystemTime(now);
+  });
+
   it("always allows /api/auth/* requests through without calling session lookup", async () => {
     const res = await proxy(makeRequest("/api/auth/sign-in/email"));
 
@@ -48,9 +53,7 @@ describe("proxy() — Layer 1 Route Guard", () => {
     expect(mocks.getSessionFromHeaders).not.toHaveBeenCalled();
   });
 
-  it("allows unauthenticated visitors on public landing page '/' and '/docs'", async () => {
-    mocks.getSessionFromHeaders.mockResolvedValue(null);
-
+  it("allows unauthenticated visitors on public landing page '/' and '/docs' without calling session lookup", async () => {
     const homeRes = await proxy(makeRequest("/"));
     const docsRes = await proxy(makeRequest("/docs"));
 
@@ -58,6 +61,7 @@ describe("proxy() — Layer 1 Route Guard", () => {
     expect(homeRes.headers.get("location")).toBeNull();
     expect(docsRes.status).toBe(200);
     expect(docsRes.headers.get("location")).toBeNull();
+    expect(mocks.getSessionFromHeaders).not.toHaveBeenCalled();
   });
 
   it("allows authenticated users on '/' without causing a redirect loop", async () => {
